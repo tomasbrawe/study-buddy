@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עוזר לימוד למודל: התקנה</title>
+<meta name="description" content="איך מתקינים את עוזר הלימוד, שלב אחר שלב. למחשב Windows עם כרום.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="עוזר לימוד למודל: איך מתקינים">
+<meta property="og:description" content="מדריך קצר, שלב אחר שלב. למחשב Windows עם כרום.">
+<meta property="og:image" content="https://tomasbrawe.github.io/study-buddy/images/preview.jpg">
+<meta property="og:url" content="https://tomasbrawe.github.io/study-buddy/">
+<style>
+:root{--blue:#2160e8;--ink:#14181d;--soft:#566070;--line:#d8dee8;--tint:#eef3fe;--bg:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Segoe UI",-apple-system,"Arial Hebrew",Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--blue);color:#fff;padding:36px 0 32px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+header p{margin:0 0 20px;font-size:19px;max-width:34em}
+h2{font-size:clamp(24px,5vw,30px);line-height:1.25;margin:56px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px}
+a{color:#174fc4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;font:600 18px/1.3 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#174fc4}
+header .btn{background:#fff;color:#174fc4;border-color:#fff}
+header .btn:hover{background:var(--tint)}
+header .btn.line{background:transparent;color:#fff}
+header .btn.line:hover{background:rgba(255,255,255,.14)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #f5a623;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+ul.need{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ul.need li{padding:12px 0;border-bottom:1px solid var(--line)}
+.phone{display:none;background:var(--tint);border-radius:12px;padding:18px 20px;margin:24px 0 0}
+.phone p{margin:0 0 14px}
+@media (max-width:760px){.phone{display:block}}
+/* the two ways: radio buttons, so it also works without JavaScript */
+.ways{margin-top:8px}
+.ways>input{position:absolute;opacity:0;width:1px;height:1px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ways label{display:block;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:84px}
+.ways label b{display:block;font-size:19px;line-height:1.3}
+.ways label span{color:var(--soft);font-size:16px;line-height:1.4;display:block;margin-top:2px}
+#a:checked~.pick label[for=a],#b:checked~.pick label[for=b]{border-color:var(--blue);background:var(--tint)}
+#a:focus-visible~.pick label[for=a],#b:focus-visible~.pick label[for=b]{outline:3px solid #f5a623;outline-offset:3px}
+.way{display:none}
+#a:checked~.way-a,#b:checked~.way-b{display:block}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:20px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 52px 20px 0;min-height:44px}
+ol.steps>li::before{content:counter(s);position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.steps>li:not(:last-child)::after{content:"";position:absolute;right:17px;top:42px;bottom:6px;width:2px;background:var(--line)}
+ol.steps .btn{margin-top:8px}
+ol.steps b{font-weight:650}
+bdi,code{unicode-bidi:isolate}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:var(--tint);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+.copy{border:1px solid var(--line);border-radius:12px;margin:10px 0 0;overflow:hidden}
+.copy pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 "Segoe UI",Arial,sans-serif;background:#f8fafc}
+.copy pre[dir=ltr]{font-family:Consolas,Menlo,monospace;text-align:left}
+.copy button{width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:var(--tint);color:#174fc4;font:600 17px inherit;font-family:inherit;cursor:pointer}
+.copy button:hover{background:#dfe9fd}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}
+details p{margin:0 0 16px}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}
+.done{background:var(--blue);color:#fff;border-radius:14px;padding:22px 24px;margin:12px 0 0}
+.done h3{margin:0 0 6px;font-size:23px}.done p{margin:0}
+footer{margin:56px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
+@media (max-width:480px){.pick{grid-template-columns:1fr}ol.steps>li{padding-right:48px}.row .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>עוזר לימוד למודל</h1>
+  <p>מורה פרטי בצד המסך, לסטודנטים באוניברסיטת חיפה. הוא מתמלל את ההרצאה, מסכם, עונה על שאלות ומכין למבחן.</p>
+  <div class="row"><a class="btn" href="#install">איך מתקינים</a><a class="btn line" href="video/">הסרטון, 42 שניות</a></div>
+</div></header>
+
+<main class="wrap">
+  <div class="phone">
+    <p><b>קוראים מהטלפון?</b> ההתקנה עצמה נעשית במחשב Windows. אפשר לשלוח את הדף הזה לעצמך ולפתוח אותו שם.</p>
+    <button class="btn" type="button" id="share">שליחת הדף למחשב</button>
+  </div>
+
+  <h2>מה צריך</h2>
+  <ul class="need">
+    <li><b>מחשב עם Windows 10 או 11</b>, ובערך 5GB פנויים. לא מתאים למק.</li>
+    <li><b>דפדפן Google Chrome</b>.</li>
+    <li><b>חשבון ChatGPT</b>. נבדק עם מנוי Plus. בחשבון חינמי המכסה קטנה, והוא לא נבדק.</li>
+  </ul>
+  <p>ההתקנה לוקחת 10 עד 30 דקות, ורוב הזמן רק מחכים. עושים אותה פעם אחת.</p>
+
+  <h2 id="install">חלק 1: מתקינים במחשב</h2>
+  <p>בוחרים דרך אחת:</p>
+  <div class="ways">
+    <input type="radio" name="way" id="a" checked><input type="radio" name="way" id="b">
+    <div class="pick">
+      <label for="a"><b>הורדה ולחיצה כפולה</b><span>הכי קצר</span></label>
+      <label for="b"><b><bdi>ChatGPT</bdi> מתקין בשבילך</b><span>למי שרוצה ליווי</span></label>
+    </div>
+
+    <section class="way way-a" aria-label="הורדה ולחיצה כפולה">
+      <ol class="steps">
+        <li>מורידים את קובץ ההתקנה.<br><a class="btn" href="https://github.com/tomasbrawe/study-buddy/releases/latest/download/StudyBuddy-install.zip">הורדת הקובץ</a></li>
+        <li>פותחים את תיקיית ההורדות. לוחצים על <code>StudyBuddy-install</code> עם הכפתור הימני בעכבר, ובוחרים <b><bdi>Extract All</bdi></b> (חילוץ הכול).</li>
+        <li>לוחצים <b><bdi>Extract</bdi></b> (חלץ). נפתחת תיקייה חדשה.</li>
+        <li>בתיקייה החדשה לוחצים פעמיים על <code>install</code>.</li>
+        <li>אם Windows מזהיר: לוחצים <b><bdi>More info</bdi></b> ואז <b><bdi>Run anyway</bdi></b>. אם יש רק כפתור <b><bdi>Run</bdi></b>, לוחצים עליו.
+          <details><summary>למה מופיעה אזהרה?</summary><p>Windows מזהיר מכל קובץ מהאינטרנט שאין לו חתימה מסחרית, וגם מהקובץ הזה. מאשרים רק אם הקובץ הורד מהדף הזה.</p></details></li>
+        <li>אם Windows שואל אם לאשר התקנה של תוכנה, לוחצים <b><bdi>Yes</bdi></b> (כן).</li>
+        <li>כשנפתח דפדפן, מתחברים לחשבון ה-ChatGPT ומאשרים.</li>
+        <li>מחכים להודעה <b>"ההתקנה הסתיימה ✓"</b>.</li>
+      </ol>
+    </section>
+
+    <section class="way way-b" aria-label="ChatGPT מתקין בשבילך">
+      <ol class="steps">
+        <li>מורידים את אפליקציית ChatGPT למחשב מהאתר הרשמי, ובוחרים Windows.<br><a class="btn" href="https://chatgpt.com/download/">האתר של <bdi>&nbsp;ChatGPT</bdi></a></li>
+        <li>פותחים את האפליקציה ומתחברים לחשבון.</li>
+        <li>בתפריט הצד, במקום שכתוב <b><bdi>ChatGPT</bdi></b>, לוחצים ובוחרים <b><bdi>Codex</bdi></b>. זה החלק שיודע להתקין דברים במחשב.</li>
+        <li>אם מופיעה בקשה לבחור תיקייה או פרויקט, יוצרים תיקייה חדשה וריקה ובוחרים אותה.</li>
+        <li>מעתיקים את ההודעה הזאת, מדביקים ב-Codex ושולחים.
+          <div class="copy"><pre id="msg">אני רוצה להתקין את "עוזר לימוד למודל". בבקשה תעשה את זה בשבילי:
+1. הורד את הקובץ https://github.com/tomasbrawe/study-buddy/releases/latest/download/StudyBuddy-install.zip
+2. חלץ אותו לתיקייה חדשה בתוך תיקיית ההורדות שלי.
+3. הרץ את install.cmd שבתוכה, וחכה עד שיסתיים. זה יכול לקחת חצי שעה.
+ההתקנה צריכה אינטרנט ואת ההרשאות של המשתמש שלי, אז בקש ממני אישור להריץ אותה מחוץ ל-sandbox.
+אם ייפתח דפדפן, אני אתחבר בעצמי לחשבון ChatGPT. אל תבקש ממני סיסמה.
+אל תשנה את הקבצים, ואל תכבה הגנות של Windows.
+בסוף כתוב לי בעברית פשוטה אם זה הצליח. אם לא, קרא את StudyBuddy-install.log בתיקיית המשתמש שלי והסבר לי מה לעשות.</pre><button type="button" data-copy="msg">העתקת ההודעה</button></div></li>
+        <li>כש-Codex מבקש אישור להוריד או להריץ, קוראים ומאשרים.</li>
+        <li>כשנפתח דפדפן, מתחברים לחשבון ה-ChatGPT ומאשרים.</li>
+        <li>מחכים שיכתוב שההתקנה הצליחה.</li>
+      </ol>
+    </section>
+  </div>
+
+  <h2 id="chrome">חלק 2: מחברים את התוסף לכרום</h2>
+  <img src="images/chrome-extensions.png" width="1800" height="570" alt="איור של עמוד התוספים בכרום: 1 שורת הכתובת, 2 המתג Developer mode, 3 הכפתור Load unpacked">
+  <ol class="steps">
+    <li>פותחים כרום, מדביקים את זה בשורת הכתובת ולוחצים Enter.
+      <div class="copy"><pre dir="ltr" id="ext">chrome://extensions</pre><button type="button" data-copy="ext">העתקה</button></div></li>
+    <li>מדליקים את המתג <b><bdi>Developer mode</bdi></b> (מצב מפתח).</li>
+    <li>לוחצים <b><bdi>Load unpacked</bdi></b> (טעינת תוסף לא ארוז).</li>
+    <li>בחלון שנפתח לוחצים בשורת הכתובת למעלה, מדביקים את זה ולוחצים Enter.
+      <div class="copy"><pre dir="ltr" id="path">%USERPROFILE%\StudyBuddy\extension</pre><button type="button" data-copy="path">העתקה</button></div></li>
+    <li>לוחצים <b><bdi>Select Folder</bdi></b> (בחירת תיקייה).</li>
+    <li>לוחצים על סמל הפאזל ליד שורת הכתובת, ואז על הנעץ ליד "עוזר לימוד למודל".</li>
+  </ol>
+
+  <div class="done"><h3>זהו, אפשר ללמוד</h3><p>פותחים שיעור במודל, לוחצים על סמל התוסף, מחכים ל"תמלול ✓" ולוחצים "סיכום השיעור".</p></div>
+
+  <h2>משהו לא עובד?</h2>
+  <details><summary>ההתקנה נעצרה באמצע</summary><p>מפעילים את המחשב מחדש ולוחצים שוב פעמיים על <code>install</code>. אם זה חוזר, שולחים למי שנתן לך את הקישור את הקובץ <code>StudyBuddy-install.log</code> מתיקיית המשתמש.</p></details>
+  <details><summary>"השרת במחשב לא פועל"</summary><p>פותחים את התיקייה <code>StudyBuddy</code> בתיקיית המשתמש, ולוחצים פעמיים על <code>start</code>.</p></details>
+  <details><summary>"צריך לפתוח שיעור במודל"</summary><p>מרעננים את עמוד השיעור עם F5.</p></details>
+  <details><summary>כתוב "טקסט בלבד", אבל יש סרטון</summary><p>לוחצים Play בסרטון, ואז F5.</p></details>
+  <details><summary>"המכסה של ChatGPT נגמרה"</summary><p>מחכים כמה שעות, או בוחרים בחלון "מודל חסכוני".</p></details>
+  <details><summary>משהו אחר</summary><p>לוחצים בחלון התוסף על "דיווח על תקלה". רואים בדיוק מה נשלח לפני השליחה. שיעורים, שיחות וסיסמאות לא מצורפים.</p></details>
+
+  <h2>פרטיות ושימוש</h2>
+  <p>הסיכומים והתמלולים נשמרים במחשב שלך, והסרטון נמחק אחרי התמלול. טקסט השיעור, התמלול, תמונות מהסרטון והשאלות נשלחים ל-ChatGPT בחשבון שלך. התוסף לא רואה את הסיסמה למודל.</p>
+  <p>ללימוד אישי בלבד. לא מעבירים הלאה תמלולים או סיכומים, ופועלים לפי כללי האוניברסיטה והמרצים. ייתכנו טעויות, אז לפני מבחן בודקים מול החומר המקורי.</p>
+</main>
+
+<footer><div class="wrap">כלי פרטי. לא שייך לאוניברסיטת חיפה או ל-OpenAI. <a href="https://github.com/tomasbrawe/study-buddy">העמוד ב-GitHub</a></div></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach((b) => { const t = b.textContent; b.onclick = async () => {
+  const pre = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'הועתק ✓'; }
+  catch { getSelection().selectAllChildren(pre); b.textContent = 'הטקסט מסומן. לחיצה על Ctrl+C מעתיקה'; }
+  setTimeout(() => { b.textContent = t; }, 2500);
+}; });
+document.getElementById('share').onclick = async (e) => {
+  const url = 'https://tomasbrawe.github.io/study-buddy/';
+  if (navigator.share) { try { await navigator.share({ title: 'עוזר לימוד למודל: התקנה', url }); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); e.target.textContent = 'הקישור הועתק ✓'; } catch { prompt('הקישור:', url); }
+};
+</script>
+</body>
+</html>
